@@ -1,1 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Alpha Script</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#0b0d10;
+  --card:#11151b;
+  --primary:#00ff99;
+  --text:#e6e6e6;
+  --muted:#9aa0a6;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:linear-gradient(180deg,#0b0d10,#0a0c12);
+  color:var(--text);
+}
+
+header{
+  position:sticky; top:0;
+  background:rgba(11,13,16,.9);
+  backdrop-filter: blur(8px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 22px;
+  border-bottom:1px solid #1b2230;
+  z-index:10;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:bold;
+}
+.logo span{color:var(--primary)}
+
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  margin-left:14px;
+  font-size:14px;
+}
+nav a:hover{color:var(--primary)}
+
+.hero{
+  padding:80px 20px;
+  text-align:center;
+}
+.hero h1{
+  font-size:30px;
+  margin-bottom:12px;
+}
+.hero p{
+  color:var(--muted);
+  max-width:520px;
+  margin:0 auto 28px;
+}
+
+.btn{
+  background:var(--primary);
+  color:#000;
+  padding:12px 26px;
+  border-radius:8px;
+  font-weight:bold;
+  text-decoration:none;
+  display:inline-block;
+  margin:6px;
+}
+.btn.outline{
+  background:transparent;
+  border:1px solid var(--primary);
+  color:var(--primary);
+}
+
+.section{
+  padding:50px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+.section h2{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid #1b2230;
+  border-radius:12px;
+  padding:20px;
+  transition:.2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:var(--primary);
+}
+.card h3{margin-top:0}
+.price{
+  color:var(--primary);
+  font-weight:bold;
+  margin:12px 0;
+}
+
+.plan{
+  border:2px solid var(--primary);
+  box-shadow:0 0 25px rgba(0,255,153,.15);
+}
+
+.form{
+  max-width:520px;
+  margin:30px auto 0;
+}
+.form input,.form textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  background:#0f141c;
+  border:1px solid #1b2230;
+  border-radius:8px;
+  color:#fff;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  border-top:1px solid #1b2230;
+  color:var(--muted);
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Alpha<span>Script</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#scripts">Scripts</a>
+    <a href="#plano">Plano</a>
+    <a href="#encomenda">Encomendas</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Scripts Premium para MTA</h1>
+  <p>Estilo FiveM • Performance • Suporte • Venda profissional</p>
+  <a href="#scripts" class="btn">Ver Scripts</a>
+  <a href="#plano" class="btn outline">Plano Alpha</a>
+</section>
+
+<section class="section" id="scripts">
+  <h2>Scripts à Venda</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>HUD Moderna</h3>
+      <p>HUD clean estilo FiveM, otimizada para MTA.</p>
+      <div class="price">R$ 150,00</div>
+      <a class="btn">Comprar</a>
+    </div>
+
+    <div class="card">
+      <h3>Sistema Bancário</h3>
+      <p>Banco completo com SQL e segurança.</p>
+      <div class="price">R$ 300,00</div>
+      <a class="btn">Comprar</a>
+    </div>
+
+    <div class="card plan">
+      <h3>Plano Alpha</h3>
+      <p>Acesso total a todos os scripts por 30 dias.</p>
+      <div class="price">R$ 49,90 / mês</div>
+      <a class="btn">Assinar</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="plano">
+  <h2>Plano Alpha</h2>
+  <div class="cards">
+    <div class="card plan">
+      <h3>O que inclui</h3>
+      <ul>
+        <li>✔ Todos os scripts</li>
+        <li>✔ Atualizações</li>
+        <li>✔ Suporte</li>
+        <li>✔ 30 dias de acesso</li>
+      </ul>
+      <div class="price">R$ 49,90</div>
+      <a class="btn">Assinar Plano</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="encomenda">
+  <h2>Script Exclusivo</h2>
+  <p style="text-align:center;color:var(--muted)">
+    Desenvolvemos scripts sob medida para seu servidor.
+  </p>
+
+  <form class="form">
+    <input type="text" placeholder="Seu nome">
+    <input type="email" placeholder="Seu e-mail">
+    <textarea rows="4" placeholder="Descreva o script que você precisa"></textarea>
+    <button type="button" class="btn">Enviar Encomenda</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Alpha Script — Todos os direitos reservados
+</footer>
+
+</body>
+</html>
 
